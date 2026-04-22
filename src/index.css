@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: #0f172a;
+  --foreground: #ffffff;
+}
+
+body {
+  @apply bg-[#0f172a] text-[#ffffff] antialiased selection:bg-orange-500/30 overflow-x-hidden font-sans;
+}
+
+.glass-morphism {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.mesh-gradient {
+  background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 50%), 
+              radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.15) 0%, transparent 50%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-orange-400 via-white to-blue-400 font-bold;
+}
+
+.big-text {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(60px, 15vw, 160px);
+  line-height: 0.8;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  @apply tracking-tighter uppercase;
+  text-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
+}
+
+.section-container {
+  @apply min-h-screen w-full flex flex-col items-center justify-center px-6 py-24 max-w-7xl mx-auto;
+}
+
+.footer-style {
+  @apply py-6 text-center text-gray-500 border-t border-white/5 bg-black/20 backdrop-blur-sm;
+}
+
+.btn-primary {
+  @apply relative px-14 py-6 bg-white text-black font-black uppercase text-sm tracking-widest rounded-full transition-all duration-500 hover:scale-105 active:scale-95 shadow-2xl shadow-white/0 hover:shadow-white/20 hover:-translate-y-1 overflow-hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-orange-400 to-blue-400 opacity-0 transition-opacity duration-500;
+}
+
+.btn-primary:hover::after {
+  @apply opacity-5;
+}
+
+.label-style {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: #64748b;
+  margin-bottom: 16px;
+  font-weight: 800;
+  display: block;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: #00ff88;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  box-shadow: 0 0 8px #00ff88;
+}
+
+/* Technical Scrollbar Utility - Hidden but Scrollable */
+.tech-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.tech-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
+}
+

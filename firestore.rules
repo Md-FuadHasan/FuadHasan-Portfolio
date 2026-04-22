@@ -1,0 +1,110 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && request.auth.token.email == 'hasanmdfuad@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Entity Validations ---
+
+    function isValidExperience(data) {
+      return data.company is string && data.company.size() <= 200 &&
+             data.position is string && data.position.size() <= 200 &&
+             data.startDate is string && data.startDate.size() <= 100 &&
+             data.order is number;
+    }
+
+    function isValidSkill(data) {
+      return data.name is string && data.name.size() <= 100 &&
+             data.category is string && data.category.size() <= 100 &&
+             data.order is number;
+    }
+
+    function isValidEducation(data) {
+      return data.institution is string && data.institution.size() <= 200 &&
+             data.degree is string && data.degree.size() <= 200 &&
+             data.year is string && data.year.size() <= 50 &&
+             data.order is number;
+    }
+
+    function isValidLanguage(data) {
+      return data.name is string && data.name.size() <= 100 &&
+             data.level is string && data.level.size() <= 100 &&
+             data.order is number;
+    }
+
+    function isValidCertification(data) {
+      return data.title is string && data.title.size() <= 200 &&
+             data.issuer is string && data.issuer.size() <= 200 &&
+             data.order is number;
+    }
+
+    // --- Rules ---
+
+    match /experience/{expId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidExperience(incoming());
+      allow update: if isAdmin() && isValidExperience(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['company', 'position', 'location', 'startDate', 'endDate', 'description', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /skills/{skillId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidSkill(incoming());
+      allow update: if isAdmin() && isValidSkill(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'level', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /education/{eduId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidEducation(incoming());
+      allow update: if isAdmin() && isValidEducation(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['institution', 'degree', 'year', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /languages/{langId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidLanguage(incoming());
+      allow update: if isAdmin() && isValidLanguage(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['name', 'level', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /certifications/{certId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidCertification(incoming());
+      allow update: if isAdmin() && isValidCertification(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['title', 'issuer', 'url', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+  }
+}

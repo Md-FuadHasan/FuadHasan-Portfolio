@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "experience": {
+      "title": "Experience",
+      "description": "Work history entry",
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "position": { "type": "string" },
+        "location": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["company", "position", "startDate", "order"]
+    },
+    "skills": {
+      "title": "Skill",
+      "description": "Technical skill entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "level": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "category", "order"]
+    },
+    "education": {
+      "title": "Education",
+      "description": "Academic path entry",
+      "type": "object",
+      "properties": {
+        "institution": { "type": "string" },
+        "degree": { "type": "string" },
+        "year": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["institution", "degree", "year", "order"]
+    },
+    "languages": {
+      "title": "Language",
+      "description": "Communication language entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "level": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "level", "order"]
+    },
+    "certifications": {
+      "title": "Certification",
+      "description": "Professional credential entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "issuer": { "type": "string" },
+        "url": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "issuer", "order"]
+    }
+  },
+  "firestore": {
+    "experience": {
+      "schema": "experience",
+      "description": "Portfolio work history"
+    },
+    "skills": {
+      "schema": "skills",
+      "description": "Technical stack skills"
+    },
+    "education": {
+      "schema": "education",
+      "description": "Academic records"
+    },
+    "languages": {
+      "schema": "languages",
+      "description": "Language proficiencies"
+    },
+    "certifications": {
+      "schema": "certifications",
+      "description": "Professional certifications"
+    }
+  }
+}
