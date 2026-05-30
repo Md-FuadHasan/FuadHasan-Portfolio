@@ -4,6 +4,32 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-cinematic-drift-1: cinematic-drift-1 25s infinite alternate ease-in-out;
+  --animate-cinematic-drift-2: cinematic-drift-2 30s infinite alternate ease-in-out;
+  --animate-cinematic-drift-3: cinematic-drift-3 20s infinite alternate ease-in-out;
+  --animate-gradient-shift: animated-gradient-smooth-shift 15s ease infinite;
+
+  @keyframes cinematic-drift-1 {
+    0% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(60px, 40px) scale(1.12) rotate(45deg); }
+    100% { transform: translate(-40px, 80px) scale(0.92) rotate(-45deg); }
+  }
+  @keyframes cinematic-drift-2 {
+    0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+    50% { transform: translate(-80px, -60px) scale(1.15) rotate(120deg); }
+    100% { transform: translate(40px, -30px) scale(0.9) rotate(240deg); }
+  }
+  @keyframes cinematic-drift-3 {
+    0% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(40px, -80px) scale(1.18) rotate(-90deg); }
+    100% { transform: translate(-60px, 20px) scale(0.88) rotate(90deg); }
+  }
+  @keyframes animated-gradient-smooth-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 }
 
 :root {
@@ -12,20 +38,23 @@
 }
 
 body {
-  @apply bg-[#0f172a] text-[#ffffff] antialiased selection:bg-orange-500/30 overflow-x-hidden font-sans;
+  background-color: var(--background);
+  color: var(--foreground);
+  @apply antialiased selection:bg-orange-500/30 overflow-x-hidden font-sans transition-colors duration-300;
 }
 
 .glass-morphism {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
 }
 
 .mesh-gradient {
-  background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 50%), 
-              radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.15) 0%, transparent 50%);
+  background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%), 
+              radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.08) 0%, transparent 50%);
 }
 
 .text-gradient {
@@ -34,16 +63,16 @@ body {
 
 .big-text {
   font-family: 'Abril Fatface', serif;
-  font-size: clamp(60px, 15vw, 160px);
-  line-height: 0.8;
+  font-size: clamp(52px, 12.2vw, 155px);
+  line-height: 0.85;
   font-weight: 400;
   letter-spacing: -0.04em;
   @apply tracking-tighter uppercase;
-  text-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
+  text-shadow: 0 0 65px rgba(255, 255, 255, 0.08);
 }
 
 .section-container {
-  @apply min-h-screen w-full flex flex-col items-center justify-center px-6 py-24 max-w-7xl mx-auto;
+  @apply min-h-screen w-full flex flex-col items-center justify-center px-6 pt-7 pb-12 md:pt-10 md:pb-16 max-w-7xl mx-auto;
 }
 
 .footer-style {
@@ -92,4 +121,198 @@ body {
 .tech-scrollbar::-webkit-scrollbar {
   display: none; /* Chrome, Safari, and Opera */
 }
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-effect:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Base Light Theme Configurations */
+body.light-theme {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+/* Dynamic Variable Styles applied cleanly */
+body.light-theme {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Universal Text, Accent & Link light overrides */
+body.light-theme .text-white,
+body.light-theme .text-slate-100,
+body.light-theme .text-slate-200,
+body.light-theme .text-slate-300,
+body.light-theme .text-gray-100,
+body.light-theme .text-gray-200,
+body.light-theme .text-gray-300,
+body.light-theme .text-slate-200.font-extralight {
+  color: #0f172a !important;
+}
+
+body.light-theme .text-slate-400,
+body.light-theme .text-gray-400 {
+  color: #475569 !important;
+}
+
+body.light-theme .text-gray-500,
+body.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Light Theme Header Card & Nav text gradients and borders */
+body.light-theme .text-gradient {
+  background-image: linear-gradient(135deg, #f97316 0%, #1e293b 50%, #3b82f6 100%) !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Glass and Floating element controls */
+body.light-theme .glass-effect {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme .glass-effect:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07) !important;
+}
+
+body.light-theme .glass-morphism {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Text shadows, big title adjustments on light canvas */
+body.light-theme .big-text {
+  color: #0f172a !important;
+  text-shadow: 0 10px 30px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Clean micro overlays for form fields and control buttons */
+body.light-theme input,
+body.light-theme textarea,
+body.light-theme select {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+body.light-theme select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+select option {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+body.light-theme input:focus,
+body.light-theme textarea:focus,
+body.light-theme select:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12) !important;
+}
+
+/* Core skills, badge elements and layout borders */
+body.light-theme .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+body.light-theme .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+body.light-theme .bg-slate-900\/40 {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+body.light-theme .bg-slate-900\/40:hover {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+body.light-theme .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+body.light-theme footer {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+/* Nav specific class adjustments */
+body.light-theme nav .backdrop-blur-\[20px\] {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-theme nav button {
+  color: #0f172a !important;
+}
+
+body.light-theme nav a {
+  color: #475569 !important;
+}
+
+body.light-theme nav a:hover {
+  color: #0f172a !important;
+}
+
+body.light-theme nav .text-white {
+  color: #0f172a !important;
+}
+
+body.light-theme nav .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Light Mode Mobile Menu */
+body.light-theme .md\:hidden {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Contact information panel tweaks */
+body.light-theme .bg-black\/20 {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.light-theme a[href^="mailto:hasanmdfuad"] {
+  color: #7c3aed !important;
+}
+
 

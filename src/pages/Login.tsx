@@ -38,8 +38,9 @@ export default function Login() {
   return (
     <div className="flex-1 flex flex-col items-center justify-center px-6 py-24">
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 35 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         className="glass-morphism p-10 rounded-[40px] max-w-sm w-full space-y-10"
       >
         <div className="text-center space-y-4">
@@ -59,6 +60,7 @@ export default function Login() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="text-red-400 text-[10px] uppercase font-bold tracking-widest text-center"
               >
                 {error}

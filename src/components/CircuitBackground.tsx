@@ -1,155 +1,158 @@
-import React, { useEffect, useRef } from 'react';
-
-interface Point {
-  x: number;
-  y: number;
-}
-
-interface Trace {
-  points: Point[];
-  opacity: number;
-  width: number;
-}
+import React from 'react';
+import { motion } from 'motion/react';
+import { useTheme } from '../lib/ThemeContext';
 
 export default function CircuitBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let traces: Trace[] = [];
-    const nodeRadius = 2;
-    const gridSpacing = 40;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initTraces();
-    };
-
-    const initTraces = () => {
-      traces = [];
-      const cols = Math.ceil(canvas.width / gridSpacing) + 1;
-      const rows = Math.ceil(canvas.height / gridSpacing) + 1;
-
-      for (let i = 0; i < 60; i++) {
-        const startX = Math.floor(Math.random() * cols) * gridSpacing;
-        const startY = Math.floor(Math.random() * rows) * gridSpacing;
-        
-        let currentX = startX;
-        let currentY = startY;
-        const points: Point[] = [{ x: currentX, y: currentY }];
-        
-        const segmentCount = Math.floor(Math.random() * 5) + 3;
-        for (let j = 0; j < segmentCount; j++) {
-          const dir = Math.floor(Math.random() * 8); // 8 directions (90 and 45 degrees)
-          const length = (Math.floor(Math.random() * 3) + 1) * gridSpacing;
-          
-          let nextX = currentX;
-          let nextY = currentY;
-
-          switch(dir) {
-            case 0: nextY -= length; break; // Up
-            case 1: nextX += length; nextY -= length; break; // Up-Right
-            case 2: nextX += length; break; // Right
-            case 3: nextX += length; nextY += length; break; // Down-Right
-            case 4: nextY += length; break; // Down
-            case 5: nextX -= length; nextY += length; break; // Down-Left
-            case 6: nextX -= length; break; // Left
-            case 7: nextX -= length; nextY -= length; break; // Up-Left
-          }
-          
-          points.push({ x: nextX, y: nextY });
-          currentX = nextX;
-          currentY = nextY;
-        }
-
-        traces.push({
-          points,
-          opacity: 0.03 + Math.random() * 0.05,
-          width: Math.random() < 0.2 ? 1.5 : 0.8
-        });
-      }
-    };
-
-    const draw = () => {
-      if (!ctx || !canvas) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      traces.forEach(trace => {
-        ctx.beginPath();
-        ctx.moveTo(trace.points[0].x, trace.points[0].y);
-
-        let maxProximity = 0;
-        
-        for (let i = 1; i < trace.points.length; i++) {
-          const p = trace.points[i];
-          ctx.lineTo(p.x, p.y);
-
-          // Calculate proximity to mouse for the whole trace
-          const dx = mouseRef.current.x - p.x;
-          const dy = mouseRef.current.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const proximity = Math.max(0, 1 - dist / 250);
-          if (proximity > maxProximity) maxProximity = proximity;
-        }
-
-        const baseAlpha = trace.opacity;
-        const revealAlpha = maxProximity * 0.8;
-        const finalAlpha = Math.max(baseAlpha, revealAlpha);
-
-        ctx.strokeStyle = `rgba(0, 255, 136, ${finalAlpha})`; // Tech Green
-        ctx.lineWidth = trace.width;
-        ctx.stroke();
-
-        // Draw nodes at points
-        trace.points.forEach((p, idx) => {
-          if (idx === 0 || idx === trace.points.length - 1 || Math.random() < 0.3) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, nodeRadius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 255, 136, ${finalAlpha})`;
-            ctx.fill();
-            
-            if (maxProximity > 0.4) {
-              ctx.shadowBlur = 15 * maxProximity;
-              ctx.shadowColor = 'rgba(0, 255, 136, 0.9)';
-            } else {
-              ctx.shadowBlur = 0;
-            }
-          }
-        });
-      });
-
-      animationFrameId = requestAnimationFrame(draw);
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current = { x: e.clientX, y: e.clientY };
-    };
-
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', handleMouseMove);
-    resize();
-    draw();
-
-    return () => {
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.6 }}
-    />
+    <div 
+      className={`fixed inset-0 pointer-events-none overflow-hidden z-0 select-none bg-[length:300%_300%] animate-gradient-shift transition-all duration-700 ${
+        isLight 
+          ? 'bg-[linear-gradient(135deg,#f1f5f9_0%,#fafafa_30%,#e2e8f0_60%,#f1f5f9_100%)]' 
+          : 'bg-[linear-gradient(135deg,#13284f_0%,#3d2110_25%,#17203b_50%,#251b3d_75%,#101d3a_100%)]'
+      }`}
+    >
+      {/* Cinematic Screen Micro-Noise Overlay (High luxury/Editorial quality) */}
+      <div className={`absolute inset-0 transition-opacity duration-700 ${isLight ? 'opacity-[0.045] bg-[radial-gradient(#000000_1px,transparent_1px)]' : 'opacity-[0.015] bg-[radial-gradient(#ffffff_1px,transparent_1px)]'} [background-size:24px_24px] pointer-events-none`} />
+
+      {/* Background slowly drifting glow colors from Fuad's name gradient (Orange, White, Blue) */}
+      <div className={`absolute inset-0 transition-all duration-700 filter blur-[150px] pointer-events-none ${isLight ? 'opacity-[0.22] mix-blend-multiply' : 'opacity-55 mix-blend-screen'}`}>
+        {/* Soft Warm Orange Drifter (From Orange-400) */}
+        <div className="absolute w-[65vw] h-[65vw] rounded-full bg-gradient-to-tr from-orange-400/20 via-orange-500/8 to-transparent -top-20 -left-20 animate-cinematic-drift-1" />
+        
+        {/* Soft Dreamy Blue Drifter (From Blue-400) */}
+        <div className="absolute w-[60vw] h-[60vw] rounded-full bg-gradient-to-tr from-blue-400/20 via-indigo-500/8 to-transparent bottom-24 -right-20 animate-cinematic-drift-2" />
+        
+        {/* Clean Light Ambient Glow (From White / Slate) */}
+        <div className="absolute w-[55vw] h-[55vw] rounded-full bg-gradient-to-tr from-white/12 via-slate-300/6 to-transparent top-1/4 left-1/3 animate-cinematic-drift-3" />
+      </div>
+
+      {/* High-End 3D Claymorphic Animated Background Objects */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        
+        {/* 1. Terracotta Orange Clay Sphere - Floating Top Left */}
+        <motion.div
+          animate={{
+            y: [0, -20, 0],
+            x: [0, 10, 0],
+            rotate: [0, 45, 0]
+          }}
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute w-12 h-12 md:w-18 md:h-18 rounded-full top-[12%] left-[6%] md:left-[10%]"
+          style={{
+            background: "radial-gradient(circle at 35% 35%, #ffdcd0 0%, #fca5a5 100%)",
+            boxShadow: "inset 6px 6px 12px rgba(255, 255, 255, 0.9), inset -6px -6px 12px rgba(185, 28, 28, 0.35), 0 15px 30px rgba(0, 0, 0, 0.25)",
+            filter: "blur(0.5px)",
+            opacity: 0.5
+          }}
+        />
+
+        {/* 2. Cosmic Royal Blue Clay Capsule - Floating Mid Bottom Right */}
+        <motion.div
+          animate={{
+            y: [0, 25, 0],
+            x: [0, -10, 0],
+            rotate: [-35, -15, -35]
+          }}
+          transition={{
+            duration: 11,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+          className="absolute w-8 h-16 md:w-12 md:h-24 rounded-full bottom-[15%] right-[5%] md:right-[10%]"
+          style={{
+            background: "radial-gradient(circle at 35% 25%, #e0f2fe 0%, #93c5fd 100%)",
+            boxShadow: "inset 6px 10px 12px rgba(255, 255, 255, 0.9), inset -6px -10px 12px rgba(30, 58, 138, 0.35), 0 15px 30px rgba(0, 0, 0, 0.25)",
+            filter: "blur(0.5px)",
+            opacity: 0.5
+          }}
+        />
+
+        {/* 3. Aesthetic Warm Sand Clay Sphere - Floating Mid Left */}
+        <motion.div
+          animate={{
+            y: [0, -15, 0],
+            x: [0, -8, 0],
+            rotate: [0, -30, 0]
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2
+          }}
+          className="absolute w-8 h-8 md:w-12 md:h-12 rounded-full top-[45%] left-[4%] md:left-[8%]"
+          style={{
+            background: "radial-gradient(circle at 35% 35%, #fafaf9 0%, #d6d3d1 100%)",
+            boxShadow: "inset 5px 5px 10px rgba(255, 255, 255, 0.9), inset -5px -5px 10px rgba(120, 113, 108, 0.3), 0 10px 20px rgba(0, 0, 0, 0.2)",
+            filter: "blur(0.5px)",
+            opacity: 0.4
+          }}
+        />
+
+        {/* 3. Elegant Violet Clay Sphere - Floating Mid Top Right */}
+        <motion.div
+          animate={{
+            y: [0, -25, 0],
+            x: [0, 15, 0],
+            rotate: [0, 60, 0]
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 0.5
+          }}
+          className="absolute w-10 h-10 md:w-14 md:h-14 rounded-full top-[22%] right-[6%] md:right-[12%]"
+          style={{
+            background: "radial-gradient(circle at 35% 35%, #f5f3ff 0%, #c084fc 100%)",
+            boxShadow: "inset 6px 6px 12px rgba(255, 255, 255, 0.9), inset -6px -6px 12px rgba(109, 40, 217, 0.35), 0 15px 30px rgba(0, 0, 0, 0.25)",
+            filter: "blur(0.5px)",
+            opacity: 0.5
+          }}
+        />
+
+        {/* 4. Fluid Emerald Clay Blob - Floating Bottom Left with Border-Radius Morphing */}
+        <motion.div
+          animate={{
+            y: [0, 20, 0],
+            x: [0, 10, 0],
+            borderRadius: [
+              "42% 58% 70% 30% / 45% 45% 55% 55%",
+              "70% 30% 52% 48% / 60% 40% 60% 40%",
+              "42% 58% 70% 30% / 45% 45% 55% 55%"
+            ]
+          }}
+          transition={{
+            duration: 14,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1.5
+          }}
+          className="absolute w-10 h-10 md:w-14 md:h-14 bottom-[18%] left-[8%] md:left-[16%]"
+          style={{
+            background: "radial-gradient(circle at 32% 32%, #ecfdf5 0%, #6ee7b7 100%)",
+            boxShadow: "inset 5px 5px 10px rgba(255, 255, 255, 0.9), inset -5px -5px 10px rgba(4, 120, 87, 0.35), 0 15px 30px rgba(0, 0, 0, 0.25)",
+            filter: "blur(0.5px)",
+            opacity: 0.5
+          }}
+        />
+
+      </div>
+
+      {/* Soft photographic overlay to preserve text legibility and rich contrast */}
+      <div className={`absolute inset-0 transition-all duration-700 pointer-events-none bg-gradient-to-b ${
+        isLight 
+          ? 'from-[#f8fafc]/10 via-[#f1f5f9]/15 to-[#e2e8f0]/45 opacity-80' 
+          : 'from-[#090f1d]/12 via-[#0a0f1d]/25 to-[#0a0f1d]/75'
+      }`} />
+    </div>
   );
 }

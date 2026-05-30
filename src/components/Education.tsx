@@ -31,14 +31,21 @@ export default function Education() {
           items.map((edu: any, index: number) => (
             <motion.div
               key={edu.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="p-6 glass-morphism rounded-[24px] border border-white/5 space-y-1"
+              transition={{ 
+                delay: index * 0.1,
+                duration: 1.0,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              whileHover={{ y: -4, scale: 1.01 }}
+              className="p-6 glass-effect space-y-2 group cursor-pointer relative overflow-hidden"
             >
-              <p className="text-[10px] font-mono text-green-400 uppercase tracking-widest">{edu.year}</p>
-              <h3 className="font-bold text-lg uppercase">{edu.degree}</h3>
-              <p className="text-gray-500 text-sm">{edu.institution}</p>
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-green-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <p className="text-[10px] font-mono text-green-400 font-bold uppercase tracking-widest">{edu.year}</p>
+              <h3 className="font-black text-lg md:text-xl uppercase tracking-tight text-white group-hover:text-green-400 transition-colors duration-300">{edu.degree}</h3>
+              <p className="text-gray-400 text-sm font-light">{edu.institution}</p>
             </motion.div>
           ))
         ) : (

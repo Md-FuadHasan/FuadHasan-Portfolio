@@ -55,27 +55,32 @@ export default function Experience() {
             items.map((item: any, index: number) => (
               <motion.div 
                 key={item.id}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                transition={{ 
+                  delay: index * 0.12,
+                  duration: 1.2,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
                 className="pl-16 relative group"
               >
-                <div className="absolute left-[20px] top-2 w-3 h-3 flex items-center justify-center">
+                <div className="absolute left-[18px] top-[10px] w-3 h-3 flex items-center justify-center">
                   {!item.endDate || item.endDate.toLowerCase() === 'present' ? (
-                    <span className="absolute inset-0 rounded-full bg-green-400/60 animate-ping" />
+                    <span className="absolute inset-0 rounded-full bg-green-400/30 animate-ping scale-150" />
                   ) : null}
-                  <div className={`relative w-3 h-3 rounded-full ${!item.endDate || item.endDate.toLowerCase() === 'present' ? 'bg-green-400' : 'bg-purple-500'} border-4 border-[#0f172a] z-10 group-hover:scale-150 transition-transform`} />
+                  <div className={`relative w-3 h-3 rounded-full ${!item.endDate || item.endDate.toLowerCase() === 'present' ? 'bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]' : 'bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)]'} border-2 border-[#090d16] z-10 group-hover:scale-125 transition-transform duration-300`} />
                 </div>
                 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono text-purple-400 uppercase tracking-widest">
+                  <span className="text-[10px] font-mono text-purple-400 uppercase tracking-widest block font-bold">
                     {formatDate(item.startDate)} — {formatDate(item.endDate || 'Present')}
                   </span>
-                  <h3 className="text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                  <h3 className="text-xl md:text-2xl font-black text-white group-hover:text-purple-400 transition-colors duration-300">
                     {item.position}
                   </h3>
-                  <p className="text-gray-400 font-medium">{item.company} • {item.location}</p>
-                  <p className="text-gray-500 text-sm max-w-lg leading-relaxed pt-2">
+                  <p className="text-gray-400 font-medium text-sm">{item.company} • {item.location}</p>
+                  <p className="text-gray-500 text-sm max-w-lg leading-relaxed pt-2 font-light">
                     {item.description}
                   </p>
                 </div>
@@ -103,7 +108,7 @@ function ExperienceItem({ date, position, company, location, description, active
       viewport={{ once: true }}
       className="pl-16 relative group"
     >
-      <div className={`absolute left-[20px] top-2 w-3 h-3 rounded-full ${active ? 'bg-orange-500 shadow-[0_0_12px_rgba(251,146,60,0.5)]' : 'bg-blue-500'} border-4 border-[#0f172a] z-10 group-hover:scale-150 transition-transform`} />
+      <div className={`absolute left-[18px] top-2 w-3 h-3 rounded-full ${active ? 'bg-orange-500 shadow-[0_0_12px_rgba(251,146,60,0.5)]' : 'bg-blue-500'} border-4 border-[#070b12] z-10 group-hover:scale-125 transition-transform duration-300`} />
       
       <div className="space-y-2">
         <span className="text-xs font-mono text-blue-400 uppercase tracking-widest">

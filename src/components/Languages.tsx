@@ -24,19 +24,29 @@ export default function Languages() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {loading ? (
           [1, 2, 3].map(i => <div key={i} className="h-12 bg-white/5 animate-pulse rounded-2xl" />)
         ) : items.length > 0 ? (
           items.map((lang: any, index: number) => (
             <motion.div
               key={lang.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              className="px-6 py-4 glass-morphism rounded-2xl border border-white/5 flex justify-between items-center"
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ 
+                delay: index * 0.1,
+                duration: 1.0,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              whileHover={{ y: -3, scale: 1.02 }}
+              className="px-6 py-5 glass-effect flex justify-between items-center group cursor-pointer relative overflow-hidden"
             >
-              <span className="font-bold uppercase tracking-tight text-sm">{lang.name}</span>
-              <span className="text-[10px] text-orange-400 font-mono uppercase">{lang.level}</span>
+              <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-orange-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <span className="font-black uppercase tracking-tight text-xs md:text-sm text-gray-200 group-hover:text-white transition-colors duration-300">{lang.name}</span>
+              <span className="text-[9px] text-orange-400 font-mono uppercase bg-orange-500/5 border border-orange-500/10 px-2.5 py-1 rounded-full font-bold group-hover:bg-orange-500/10 group-hover:border-orange-500/24 transition-colors">
+                {lang.level}
+              </span>
             </motion.div>
           ))
         ) : (

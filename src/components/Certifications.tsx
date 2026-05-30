@@ -34,18 +34,23 @@ export default function Certifications() {
               key={cert.id}
               href={cert.url || '#'}
               target="_blank"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.92, y: 15 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              className="px-6 py-3 glass-morphism rounded-full flex items-center gap-3 hover:bg-white/10 hover:border-blue-400/30 transition-all border border-white/5 group"
+              transition={{ 
+                delay: index * 0.04,
+                duration: 0.8,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              whileHover={{ y: -4, scale: 1.02 }}
+              className="px-5 py-3.5 glass-effect !rounded-full flex items-center gap-3.5 group pointer-events-auto shadow-lg hover:shadow-[0_10px_30px_rgba(59,130,246,0.04)] hover:border-blue-500/15"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" />
-              <div className="flex flex-col">
-                <span className="text-[9px] font-mono text-blue-400 uppercase tracking-tighter leading-none">{cert.issuer}</span>
-                <span className="text-xs font-bold uppercase tracking-wide group-hover:text-blue-400 transition-colors">{cert.title}</span>
+              <span className="w-2 h-2 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-[0_0_8px_rgba(59,130,246,0.5)] group-hover:scale-125 transition-transform" />
+              <div className="flex flex-col text-left">
+                <span className="text-[9px] font-mono text-blue-400 uppercase tracking-wide leading-none font-bold mb-0.5">{cert.issuer}</span>
+                <span className="text-[11px] md:text-xs font-black uppercase tracking-wide text-gray-200 group-hover:text-blue-400 transition-colors duration-300">{cert.title}</span>
               </div>
-              <ExternalLink size={12} className="text-gray-600 group-hover:text-white transition-colors ml-1" />
+              <ExternalLink size={11} className="text-gray-500 group-hover:text-white group-hover:translate-x-0.5 transition-all ml-1.5" />
             </motion.a>
           ))
         ) : (
@@ -64,7 +69,7 @@ function CertificationItem({ title, issuer }: any) {
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group flex items-center justify-between p-6 glass-morphism rounded-[24px] hover:bg-white/10 hover:border-blue-400/30 transition-all border border-white/5"
+      className="group flex items-center justify-between p-6 glass-effect"
     >
       <div className="space-y-1">
         <p className="text-[10px] font-mono text-blue-400 uppercase tracking-widest">{issuer}</p>

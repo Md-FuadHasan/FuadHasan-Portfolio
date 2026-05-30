@@ -65,6 +65,24 @@ service cloud.firestore {
              data.order is number;
     }
 
+    function isValidService(data) {
+      return data.title is string && data.title.size() <= 200 &&
+             data.description is string && data.description.size() <= 2000 &&
+             data.order is number;
+    }
+
+    function isValidRole(data) {
+      return data.text is string && data.text.size() <= 200 &&
+             data.order is number;
+    }
+
+    function isValidContact(data) {
+      return data.name is string && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 100 &&
+             data.subject is string && data.subject.size() <= 200 &&
+             data.message is string && data.message.size() <= 2000;
+    }
+
     // --- Rules ---
 
     match /experience/{expId} {
@@ -72,6 +90,22 @@ service cloud.firestore {
       allow create: if isAdmin() && isValidExperience(incoming());
       allow update: if isAdmin() && isValidExperience(incoming()) && 
                     incoming().diff(existing()).affectedKeys().hasOnly(['company', 'position', 'location', 'startDate', 'endDate', 'description', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidService(incoming());
+      allow update: if isAdmin() && isValidService(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'icon', 'tag', 'order', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /roles/{roleId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidRole(incoming());
+      allow update: if isAdmin() && isValidRole(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['text', 'order', 'createdAt']);
       allow delete: if isAdmin();
     }
 
@@ -105,6 +139,16 @@ service cloud.firestore {
       allow update: if isAdmin() && isValidCertification(incoming()) && 
                     incoming().diff(existing()).affectedKeys().hasOnly(['title', 'issuer', 'url', 'order', 'createdAt']);
       allow delete: if isAdmin();
+    }
+
+    match /profile/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /contacts/{contactId} {
+      allow create: if isValidContact(incoming());
+      allow read, update, delete: if isAdmin();
     }
   }
 }

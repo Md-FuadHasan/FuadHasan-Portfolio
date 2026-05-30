@@ -42,11 +42,19 @@ export default function BentoGrid() {
       {bentoItems.map((item, index) => (
         <motion.div
           key={index}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: index * 0.1 }}
-          whileHover={{ y: -10, scale: 1.02 }}
+          transition={{ 
+            delay: index * 0.08,
+            duration: 1.2,
+            ease: [0.16, 1, 0.3, 1]
+          }}
+          whileHover={{ 
+            y: -10, 
+            scale: 1.02,
+            transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+          }}
           className={`glass-morphism rounded-[32px] p-8 flex flex-col justify-between group overflow-hidden relative ${item.className}`}
         >
           <div className="relative z-10 space-y-4">

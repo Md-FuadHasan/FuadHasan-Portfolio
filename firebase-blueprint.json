@@ -62,6 +62,29 @@
         "order": { "type": "number" }
       },
       "required": ["title", "issuer", "order"]
+    },
+    "services": {
+      "title": "Service",
+      "description": "Professional service entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "tag": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description", "order"]
+    },
+    "roles": {
+      "title": "Role",
+      "description": "Hero section animated rotating role",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["text", "order"]
     }
   },
   "firestore": {
@@ -84,6 +107,14 @@
     "certifications": {
       "schema": "certifications",
       "description": "Professional certifications"
+    },
+    "services": {
+      "schema": "services",
+      "description": "Offered services configurations"
+    },
+    "roles": {
+      "schema": "roles",
+      "description": "Dynamic kinetic animated roles"
     }
   }
 }

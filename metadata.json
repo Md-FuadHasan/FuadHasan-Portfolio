@@ -2,5 +2,5 @@
   "name": "Fuad Hasan - Future Portfolio",
   "description": "A future-centric portfolio for Fuad Hasan featuring oversized typography, glassmorphism, GSAP animations, and a real-time admin CRUD panel.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
